@@ -28,7 +28,7 @@ class IconMenu::PluginListWindow  : public DocumentWindow
 {
 public:
     PluginListWindow (IconMenu& owner_, AudioPluginFormatManager& pluginFormatManager)
-        : DocumentWindow ("Available Plugins", Colours::white,
+        : DocumentWindow ("Available Plugins", Colour (0xff202020u),
                           DocumentWindow::minimiseButton | DocumentWindow::closeButton),
           owner (owner_)
     {
@@ -647,7 +647,8 @@ void IconMenu::showAudioSettings()
     o.content.setNonOwned (&audioSettingsComp);
     o.dialogTitle                   = "Audio Settings";
     o.componentToCentreAround       = this;
-    o.dialogBackgroundColour        = Colour::fromRGB (236, 236, 236);
+    auto& laf = LookAndFeel::getDefaultLookAndFeel();
+    o.dialogBackgroundColour        = laf.findColour (ResizableWindow::backgroundColourId);
     o.escapeKeyTriggersCloseButton  = true;
     o.useNativeTitleBar             = true;
     o.resizable                     = false;

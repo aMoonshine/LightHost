@@ -34,6 +34,9 @@ public:
         appProperties->setStorageParameters (options);
         appPropertiesPtr = appProperties.get();
 
+        // One dark colour scheme for the whole app: dialogs, tray menus,
+        // everything derives its colours from the default look-and-feel.
+        lookAndFeel.setColourScheme (LookAndFeel_V4::getDarkColourScheme());
         LookAndFeel::setDefaultLookAndFeel (&lookAndFeel);
 
         mainWindow = std::make_unique<IconMenu>();

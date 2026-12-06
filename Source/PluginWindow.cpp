@@ -9,7 +9,7 @@ static Array<PluginWindow*> activePluginWindows;
 PluginWindow::PluginWindow (Component* const pluginEditor,
                             AudioProcessorGraph::Node* const o,
                             WindowFormatType t)
-    : DocumentWindow (pluginEditor->getName(), Colours::lightgrey,
+    : DocumentWindow (pluginEditor->getName(), Colour (0xff202020u),
                       DocumentWindow::minimiseButton | DocumentWindow::closeButton),
       owner (o),
       type (t)
